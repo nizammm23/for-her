@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Special day for youuu 💞</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+        <style>
+            .hidden { display: none; }
+
+            /* JURUS 1: WALLPAPER GRADASI BIRU -> HIJAU & TEKSTUR NOISE */
+            body {
+                margin: 0; padding: 0;
+                background: linear-gradient(135deg, #aed9e0 0%, #f4f7f6 100%);
+                background-attachment: fixed;
+                font-family: 'Poppins', sans-serif;
+                overflow-x: hidden; /* Biar daun gugur gak bikin scroll horizontal */
+                position: relative;
+            }
+
+            /* Efek tekstur noise halus */
+            body::before {
+                content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"%3%3Cpath fill="%239C92AC" fill-opacity="0.05" d="M1 3h1v1H1V3zm2-2h1v1H2V1z"%3E%3C/path%3E%3C/svg%3E');
+                z-index: 0; pointer-events: none;
+            }
+
+            section {
+                display: flex; flex-direction: column; justify-content: center; align-items: center;
+                min-height: 100vh; text-align: center; padding: 20px;
+                position: relative; z-index: 1; /* Di atas tekstur & daun */
+            }
+
+            h1, h2 {
+                color: #2c3e50; line-height: 1.6; max-width: 600px;
+                font-family: 'Playfair Display', serif; font-style: italic;
+            }
+            p { max-width: 500px; line-height: 1.8; color: #4a5568; }
+
+            /* AKSESORIS: Styling Ikon di Atas Judul */
+            .icon-top { font-size: 40px; color: #40916c; margin-bottom: 20px; }
+
+            button {
+                padding: 12px 30px; font-size: 18px; font-weight: bold; border-radius: 25px;
+                cursor: pointer; border: none; transition: all 0.3s ease;
+            }
+            button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+
+            #btnMau {
+                background-color: #40916c; color: white; margin-right: 15px;
+                box-shadow: 0 4px 15px rgba(64, 145, 108, 0.3);
+            }
+            #btnNggak { background-color: #e63946; color: white; }
+            #btnMulai {
+                background-color: #ffffff; color: #2c3e50; border: 2px solid #aed9e0;
+                margin-top: 20px;
+            }
+
+            /* JURUS 3: EFEK VISUAL DAUN ANEMO KAZUHA GUGUR (CSS Animation) */
+
+            /* Wadah utama daun (Tetep kita jaga biar gak hilang) */
+            .leaves-container { 
+                position: fixed; top: 0; left: 0; 
+                width: 100%; height: 100%; 
+                z-index: 0; pointer-events: none; 
+            }
+
+            /* Logika daun maple baru */
+            .leaf {
+                position: absolute; display: block;
+                animation: fall linear infinite; opacity: 0.8;
+                font-size: 24px; /* Ukuran daun maple biar pas */
+                pointer-events: none;
+            }
+
+            /* Mengubah emoji teks jadi Ikon Maple Leaf FontAwesome */
+            .leaf::before {
+                content: "\f785"; /* Kode rahasia ikon Daun Maple Kazuha */
+                font-family: "Font Awesome 6 Free"; /* Update ke Free biar solid style-nya kebaca */
+                font-weight: 900;
+            }
+
+            /* MATEMATIKA WARNA: Kombinasi Cokelat Kazuha, Hijau Matcha, dan Biru */
+            .leaf:nth-child(3n) { color: #8b5a2b; }     /* Cokelat Kazuha Estetik */
+            .leaf:nth-child(3n+1) { color: #40916c; }   /* Hijau Sage Matcha */
+            .leaf:nth-child(3n+2) { color: #63b3ed; }   /* Biru Langit Kesukaannya */
+
+            /* Animasi jatuh meliuk-liuk puitis */
+            @keyframes fall {
+                0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+                10% { opacity: 0.8; }
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+
+            .leaf:nth-child(1) { left: 5%; animation-duration: 7s; animation-delay: 0s; }
+            .leaf:nth-child(2) { left: 12%; animation-duration: 9s; animation-delay: 1.5s; }
+            .leaf:nth-child(3) { left: 22%; animation-duration: 6s; animation-delay: 3s; }
+            .leaf:nth-child(4) { left: 30%; animation-duration: 10s; animation-delay: 0.5s; }
+            .leaf:nth-child(5) { left: 38%; animation-duration: 8s; animation-delay: 4s; }
+            .leaf:nth-child(6) { left: 45%; animation-duration: 11s; animation-delay: 2s; }
+            .leaf:nth-child(7) { left: 52%; animation-duration: 7s; animation-delay: 5s; }
+            .leaf:nth-child(8) { left: 58%; animation-duration: 9s; animation-delay: 1s; }
+            .leaf:nth-child(9) { left: 65%; animation-duration: 6s; animation-delay: 3.5s; }
+            .leaf:nth-child(10) { left: 72%; animation-duration: 10s; animation-delay: 0s; }
+            .leaf:nth-child(11) { left: 78%; animation-duration: 8s; animation-delay: 2.5s; }
+            .leaf:nth-child(12) { left: 83%; animation-duration: 11s; animation-delay: 4.5s; }
+            .leaf:nth-child(13) { left: 88%; animation-duration: 7s; animation-delay: 1.8s; }
+            .leaf:nth-child(14) { left: 93%; animation-duration: 9s; animation-delay: 0.2s; }
+            .leaf:nth-child(15) { left: 97%; animation-duration: 6s; animation-delay: 3s; }
+
+            /* JURUS 3: EFEK VISUAL DAUN MAPLE KAZUHA GUGUR (Updated) */
+            .leaves-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+            .leaf {
+                position: absolute; display: block;
+                animation: fall linear infinite; opacity: 0.7;
+                font-size: 22px; /* Ukuran daun maple */
+                pointer-events: none;
+            }
+
+            /* Set simbol Unicode Daun Maple */
+            .leaf::before {
+                content: "🍁"; /* Unicode Maple Leaf */
+            }
+
+            /* Warna daun acak (Biru Pastel Kazuha & Matcha) */
+            .leaf:nth-child(even) { color: #40916c; } /* Matcha Sage */
+            .leaf:nth-child(odd) { color: #63b3ed; }  /* Blue Sky */
+
+            @keyframes fall {
+                0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+                10% { opacity: 0.7; }
+                /* FIX: Rotasi ditambah biar daunnya meliuk-liuk puitis */
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+
+        </style>
+    </head>
+    <body>
+
+        <div class="leaves-container">
+            <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
+            <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
+            <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
+            <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
+            <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
+        </div>
+
+        <section id="page1">
+            <i class="fa-brands fa-envira icon-top"></i>
+            <h1> 
+                the winds flow, bringing whispers of love and joy, as we celebrate this special day. i hope all of your dreams would come true, and all of your journey become unforgettable part of your life. happy birthday dear.
+            </h1>
+            <button id="btnMulai"> <i class="fa-solid fa-wind"></i> follow the winds </button>
+        </section>
+
+        <section id="page2" class="hidden">
+            <i class="fa-solid fa-heart-pulse icon-top"></i>
+            <h2> mau date bareng kazuha ga ? </h2>
+                <div>
+            <button id="btnMau">MAU BANGETT</button>
+            <button id="btnNggak" style="position: fixed; white-space: nowrap;">NGGAK</button>
+                </div>
+        </section>
+
+        <section id="page3" class="hidden">
+            <i class="fa-solid fa-fan icon-top"></i>
+            <h1> HAPPY BIRTHDAYYY!!</h1>
+            <p> 
+                semoga di ulang tahun kamu yang ke dua puluh ini bisa ngebawa banyak hal baik untuk kamu, uhmm apa ya, aku ga pandai ngucapin kata-kata kaya gini sih ehehe, intinya makin lama manusia hidup, makin banyak hal yang akan ditemui dan dari semua hal itu ada banyak yang bisa kamu ambil baik yang bagus maupun yang buruk, ingat kamu juga udah berjuang untuk sampai di titik ini, dan itu adalah sebuah pencapaian jadi jika suatu saat kamu ngerasa dunia udah terlalu kejam buat kamu, cukup tidur dan istirahat aja, karena tiap detik, tiap saat, ditiap tarikan napas mu peluang untuk berkembang akan selalu ada, jadi jangan patah semangat yaaa tetep jalanin hari kamu semaksimal mungkin dan jangan ragu kalo ragu tanya aku nanti aku tanya AI ehehehehe baiklahh tonikakuu tanjoubiii omedetouuu anataaa yeayyy <br><br>
+                selamat ulang tahun yaa sayang 💙💙
+            </p>
+        </section>
+    </body>
+
+    <script>
+        const btnMulai = document.getElementById("btnMulai");
+        const btnMau = document.getElementById("btnMau");
+        const btnNggak = document.getElementById("btnNggak");
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+        const page3 = document.getElementById("page3");
+
+        btnMulai.addEventListener("click", function() {
+            page1.classList.add("hidden");
+            page2.classList.remove("hidden");
+        });
+
+        btnNggak.addEventListener("mouseover", pencetKabur);
+        btnNggak.addEventListener("touchstart", pencetKabur);
+
+        function pencetKabur() {
+            const maxX = window.innerWidth - btnNggak.offsetWidth;
+            const maxY = window.innerHeight - btnNggak.offsetHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            btnNggak.style.left = randomX + "px";
+            btnNggak.style.top = randomY + "px";
+        }
+
+        btnMau.addEventListener("click", function() {
+            page2.classList.add("hidden");
+            page3.classList.remove("hidden");
+        });
+    </script>
+</html>
